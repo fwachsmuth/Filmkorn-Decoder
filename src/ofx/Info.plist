@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GPL-3.0-only. Both permissions in LICENSE.permissions.md apply. -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>@bundle_executable@</string>
+<key>CFBundleIdentifier</key><string>@bundle_id@</string>
+<key>CFBundlePackageType</key><string>BNDL</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleVersion</key><string>1</string>
+</dict></plist>

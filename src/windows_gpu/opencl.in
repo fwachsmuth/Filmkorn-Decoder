@@ -1,0 +1,16 @@
+// GPL-3.0-only. Both permissions in LICENSE.permissions.md apply.
+static const char programSource[]=R"FILMKORN(
+#pragma OPENCL EXTENSION cl_khr_fp64 : enable
+#pragma OPENCL FP_CONTRACT OFF
+#define GLOBAL __global
+#define NEXT_FLOAT nextafter
+#define FN static inline
+#define KERNEL __kernel
+#define THREAD_INDEX get_global_id(0)
+#define TO_FLOAT as_float
+#define TO_UINT as_uint
+#define RESERVE(p) atomic_inc(p)
+@layout@
+@processing@
+@kernel@
+)FILMKORN";

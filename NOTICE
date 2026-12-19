@@ -1,0 +1,22 @@
+Filmkorn Decoder
+Copyright (C) 2026 Friedemann Wachsmuth
+
+You may copy, modify and distribute the Filmkorn Decoder code under the
+GNU General Public License, version 3 only. See LICENSE.md for the full text.
+Both additional permissions in LICENSE.permissions.md apply to the files
+that refer to them and to CMakePresets.json. This includes the plug-in,
+its build files and the accompanying test and fixture code so marked.
+
+Filmkorn Decoder comes without any warranty, including the implied
+warranties of merchantability and fitness for a particular purpose.
+
+Third-party components retain their own licenses. The plug-in uses Boost
+headers and the OpenFX headers and Support library. The Windows GPU build
+also uses the Khronos OpenCL headers and the NVIDIA CUDA Toolkit. The
+permissions in this distribution grant no rights in those components.
+
+The installer includes the Boost Software License and the OpenFX header
+notices, including the 2023 GPU notice. The plug-in bundle carries the
+Support library license. Windows GPU packages also include the CUDA
+license and the Apache License for the OpenCL headers.
+OpenCL headers. Copyright (c) 2008-2020 The Khronos Group Inc.

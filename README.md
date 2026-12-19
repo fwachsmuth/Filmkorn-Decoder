@@ -1,0 +1,65 @@
+# Filmkorn Decoder Plugin
+*Using (Color) Negatives in Davinci Resolve*
+
+Four years ago, I hot-fixed the ancient [kaliscope colorNegInvert](https://github.com/edubois/kaliscope/issues/1) plugin for Davinci Resolve, to work on Silicon Macs. That was quite a pain — and I never really liked that plugin. Its conversion approach was naive and gave output that was often barely gradable, especially not with grades that worked across scenes. Getting contrast and colors right was really a challenge and often frustrating.
+
+Instead of fixing it further, I started from scratch, mimicking the actual physics that happen when color negatives become color prints. The initial results were so promising that I went further and added all the things I always missed.
+
+Say hello to **Filmkorn Decoder**, a free ofx plugin that turns color negative scans into perfect positives!
+
+Features:
+* Optimized for raw files (linear input), with 10, 12, 14 or more bits per channel
+* Fully color managed without the need for any CST nodes
+. Resolve’s Grading Tools just respond like they respond to good video footage, including Log Wheels.
+* Built-in flat field correction for loss-less elimination of scanning vignettes and uneven light sources
+* Supports up to 24 MP Raw Files / CinemaDNG with up to 8192 px (Resolve Studio only)
+* **SDR and HDR output from one project/grade** (Resolve Studio only). This is what makes me most happy — color neg has an incredible latitude and if you have e.g. a Mac or iPad with an XDR display, the results look incredibly dynamic, really resembling a proper projection!
+* Really fast thanks to careful GPU acceleration (Metal, CUDA, OpenCL). No stutter from this plugin!
+* Available for Mac and Windows, with Installers. No code signing warnings or hacking or permissions.
+
+
+## Demo Video
+
+Youtube
+
+
+
+## Quick Start
+
+>[!IMPORTANT]
+>⚠️ **If you are using the Filmkorn Raw Scanner:**⚠️  
+>DNG files written by firmware version 1.0 or older contain a bug and need some quick one-time treatment to get their `ColorMatrix`  tags fixed. Use the **Filmkorn DNG Tool** you can download [here](TKTKTKT) to fix them easily. 
+
+
+* Run the Installer to get the ofx Plugin installed in Davinci Resolve
+* Setup your Project's Color Management properly ([how?]())
+* Import your scanned negatives (or positives), ideally scanned as raw files
+* Split the imported film roll into scenes and group all its clips
+* Use the the **Filmkorn Decoder** plugin (Effects panel) on a Pre-Clip node. It should run very early in the chain and outputs a base grade for the entire film roll
+* Use regular built-in grading tools (Primary Wheels, Log Wheels, DHR Wheels etc) in regular Clip Color nodes to grade each scene
+* Export as SDR and/or HDR and enjoy amazing results :)
+
+Watch this video for a more detailed workflow description:
+
+[![Filmkorn Decoder Tutorial](https://i.ytimg.com/vi/3RveZm0ggNo/maxresdefault.jpg)](https://youtu.be/3RveZm0ggNo)
+
+▶ [Watch on YouTube](https://youtu.be/3RveZm0ggNo) · 8 min
+
+## Support
+
+Filmkorn Decoder is free and open source. If it helps you bring your films to a wider audience, *and* you can afford it, consider buying me a few meters of Super 8 film. 🎞️
+
+That also motivates me to keep the plugin maintained. :)
+
+[![Donate via PayPal](https://img.shields.io/badge/Donate-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.me/fwachsmuth)
+
+## Compilation
+
+You'll need CMake 3.21+, Boost 1.88+ headers and Xcode (Apple silicon) or Visual Studio 2022 (Windows x64). Point CMake at Resolve’s `Developer/OpenFX` folder.
+
+```sh
+cmake -S . -B build -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release "-DFILMKORN_OFX_SDK=/path/to/Developer/OpenFX"
+cmake --build build --config Release --target FilmkornDecoder
+```
+
+For GPU acceleration, add `-DFILMKORN_ENABLE_METAL=ON` (Mac) or `-DFILMKORN_WINDOWS_GPU=ON` (Windows, CUDA Toolkit and OpenCL headers) to the first command.

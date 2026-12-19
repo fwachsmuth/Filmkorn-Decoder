@@ -1,0 +1,61 @@
+Filmkorn Decoder
+Color setup for DaVinci Resolve 21.2
+
+1. Install the scripts for your edition
+
+Resolve Free
+Open Free/Utility and copy the two .lua files.
+
+Resolve Studio
+Open Studio/Utility and copy the three .py files. Resolve needs access to
+Python 3. For SDR + HDR, use Python 3.14 or newer with compression.zstd.
+
+Paste the files into your Resolve user scripts folder. Create the Utility
+folder if needed. Install only one set, then restart Resolve.
+
+Mac
+In Finder, press Shift-Command-G and paste this path.
+~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility
+
+Windows
+Paste this path into the File Explorer address bar.
+%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Scripts\Utility
+
+2. Start a project
+
+Set your frame size, timeline frame rate and playback frame rate in a new
+project. Run the script before setting up Camera RAW, importing the scans
+or creating a timeline.
+
+3. Choose one command under Workspace > Scripts
+
+Filmkorn Decoder - SDR
+Rec.709 Gamma 2.4 for an SDR display.
+
+Filmkorn Decoder - HDR
+Rec.2020 ST2084 at 1000 nits for an HDR display.
+
+Filmkorn Decoder - SDR + HDR
+Studio only. On the Color page, use Trim to switch between HDR 1000 and
+SDR Rec.709. None also shows HDR. Both views use the same grade.
+
+The combined command needs square output pixels and a project without
+custom trims. It adds both trim passes to a temporary copy of your project
+settings. Resolve can fill blank capture and Dolby Vision settings and
+add camera defaults when it loads this copy. The command uses the Studio
+21.2 preset format. Check both outputs before starting a roll.
+
+4. Check the result
+
+Free can apply the change silently. Open Project Settings and check the
+frame size and both rates. In Color Management, look for Rec.709 / Linear
+input, a Rec.709 / DaVinci Intermediate timeline and the output you chose.
+Keep OpenFX color management off. Check Camera RAW for your scanner before
+saving. The script cannot verify whether your scans are linear. Choosing
+Linear cannot undo a camera transform.
+
+Leave the Decoder output on DaVinci Intermediate. Try a short sequence
+before committing to a full roll.
+
+To remove the commands, delete the Filmkorn Decoder files you copied and
+restart Resolve. Projects keep their settings.

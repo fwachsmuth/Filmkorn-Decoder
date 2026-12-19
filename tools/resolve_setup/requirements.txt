@@ -1,0 +1,2 @@
+mistune==3.2.0
+zstandard==0.25.0 ; python_version < "3.14"

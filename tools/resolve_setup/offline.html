@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Filmkorn Decoder</title>
+<style>
+:root { color-scheme: light dark; --paper: #fffefa; --ink: #23252a; --accent: #095979; --line: #dedfdc; --panel: #f1f3f2 }
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #181a1d; --ink: #eeefec; --accent: #84d3e6; --line: #414449; --panel: #23272c }
+}
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 system-ui, sans-serif }
+main { max-width: 46rem; margin: auto; padding: clamp(1.25rem, 6vw, 4.5rem); overflow-wrap: anywhere }
+img { width: 4.5rem; height: auto }
+h1,h2,h3 { line-height: 1.18; letter-spacing: -.025em; text-wrap: balance; break-after: avoid }
+h1 { margin: .4em 0; font-size: clamp(2rem, 5vw, 2.8rem) }
+h2 { margin: 1.6em 0 .6em; border-top: 1px solid var(--line); padding-top: 1em }
+a { color: var(--accent); text-underline-offset: .15em }
+li { margin-block: .45em }
+li::marker { color: var(--accent) }
+ul,ol { padding-left: 1.45em }
+code { background: var(--panel); font-size: .9em; border-radius: .2em; padding: .15em .25em }
+pre { background: var(--panel); padding: 1em; border-radius: .5em; overflow-x: auto }
+pre code { padding: 0 }
+table { border-collapse: collapse; display: block; overflow-x: auto }
+td,th { text-align: left; border: 1px solid var(--line); padding: .4em }
+@media print { body { background: white; color: black; font-size: 11pt } main { padding: 0 } pre { white-space: pre-wrap } }
+</style>
+</head>
+<body>
+<main>
+<img alt="" width="72" height="72" src="data:image/png;base64,{{icon}}">
+{{body}}
+</main>
+</body>
+</html>

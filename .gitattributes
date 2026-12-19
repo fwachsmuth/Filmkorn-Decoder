@@ -1,0 +1,9 @@
+# Keep the installer inputs byte-identical across checkouts.
+assets/resolve/Deliver/*.xml text eol=lf
+assets/resolve/**/*.preset binary
+img/decoder-icon-sm.png binary
+tools/resolve_setup/notices/*.txt text eol=lf
+tools/resolve_setup/*.lua text eol=lf
+LICENSE.md text eol=lf
+LICENSE.permissions.md text eol=lf
+NOTICE text eol=lf

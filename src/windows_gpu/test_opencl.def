@@ -1,0 +1,12 @@
+; GPL-3.0-only. Both permissions in LICENSE.permissions.md apply.
+LIBRARY OpenCL.dll
+EXPORTS
+clGetPlatformIDs
+clGetDeviceIDs
+clGetDeviceInfo
+clCreateContext
+clCreateCommandQueue
+clCreateBuffer
+clReleaseMemObject
+clReleaseCommandQueue
+clReleaseContext

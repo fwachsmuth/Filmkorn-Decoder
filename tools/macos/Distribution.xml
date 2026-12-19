@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Filmkorn Decoder</title>
+    <options customize="never" require-scripts="true" allow-external-scripts="no" hostArchitectures="arm64"/>
+    <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+    <installation-check script="checkResolve()"/>
+    <script><![CDATA[
+    function checkResolve() {
+        var id = "com.blackmagic-design.DaVinciResolve";
+        var active = system.applications.fromIdentifier(id) || [];
+        var paths = ["/Applications/DaVinci Resolve/DaVinci Resolve.app",
+                     "/Applications/DaVinci Resolve.app",
+                     "/Applications/DaVinci Resolve Studio.app"];
+        var notes = [];
+        if (active.length) {
+            notes.push("Save your project and quit DaVinci Resolve before continuing. Then return to Installer.");
+            if (active[0].BundlePath) paths.unshift(active[0].BundlePath);
+        }
+        var version = "";
+        for (var i = 0; i < paths.length && !version; ++i) {
+            var app = system.files.bundleAtPath(paths[i]);
+            if (app && app.CFBundleIdentifier == id) {
+                version = String(app.CFBundleShortVersionString || app.CFBundleVersion || "");
+            }
+        }
+        var parts = /^(\d+)(?:\.(\d+))?/.exec(version);
+        if (!parts) {
+            notes.push("Installer could not determine your Resolve version. Versions before 21 are untested. You can still install Filmkorn Decoder.");
+        } else if (Number(parts[1]) < 21) {
+            notes.push("DaVinci Resolve " + version + " is installed. Versions before 21 are untested. You can continue and try importing project presets manually.");
+        } else if (Number(parts[1]) == 21 && Number(parts[2] || 0) == 0) {
+            notes.push("For Resolve 21.0, import project presets manually. The preset script requires Studio 21.1 or later.");
+        }
+        if (!notes.length) return true;
+        my.result.type = "Warn";
+        my.result.title = active.length ? "Please quit DaVinci Resolve" : "Check your Resolve version";
+        my.result.message = notes.join("\n\n");
+        return false;
+    }
+    ]]></script>
+    <volume-check>
+        <allowed-os-versions><os-version min="14.0"/></allowed-os-versions>
+    </volume-check>
+    <welcome file="Welcome.html"/>
+    <conclusion file="Finish.html"/>
+    <choices-outline><line choice="tools"/></choices-outline>
+    <choice id="tools" title="Filmkorn Decoder" visible="false">
+        <pkg-ref id="org.filmkorn.tools.decoder"/>
+        <pkg-ref id="org.filmkorn.tools.presets"/>
+        <pkg-ref id="org.filmkorn.tools.utility"/>
+    </choice>
+    <pkg-ref id="org.filmkorn.tools.decoder">decoder.pkg</pkg-ref>
+    <pkg-ref id="org.filmkorn.tools.presets">presets.pkg</pkg-ref>
+    <pkg-ref id="org.filmkorn.tools.utility">utility.pkg</pkg-ref>
+    <pkg-ref id="org.filmkorn.tools.decoder">
+        <must-close><app id="com.blackmagic-design.DaVinciResolve"/></must-close>
+    </pkg-ref>
+</installer-gui-script>

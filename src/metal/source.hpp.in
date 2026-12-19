@@ -1,0 +1,6 @@
+// GPL-3.0-only. Both permissions in LICENSE.permissions.md apply.
+#pragma once
+static constexpr char shaderSource[] = R"Filmkorn(
+@layout@
+@shader@
+)Filmkorn";

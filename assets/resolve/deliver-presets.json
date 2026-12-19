@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "status": "private-release",
+  "resolveVersion": "21.2.1.7",
+  "authoringHost": "DaVinci Resolve Studio on macOS Apple silicon",
+  "settings": {
+    "renderMode": "Single Clip",
+    "resolution": "Timeline Resolution",
+    "frameRate": "Timeline Frame Rate",
+    "trimPass": "None",
+    "dataLevels": "Auto",
+    "colorSpaceTag": "Same as Project",
+    "gammaTag": "Same as Project",
+    "audioSource": "Bus 1 (Stereo)",
+    "audioSampleRateHz": 48000,
+    "presetDestination": null
+  },
+  "presets": [
+    {
+      "name": "Filmkorn SDR",
+      "path": "Deliver/Filmkorn SDR.xml",
+      "sha256": "5831e37a19c99edddf9568c5828b8e0b8418e608c0f2cd673911117b97dc7713",
+      "container": "MP4",
+      "codec": "H.264 High",
+      "outputColorSpace": "Rec.709",
+      "outputGamma": "Gamma 2.4",
+      "videoQuality": "Automatic",
+      "audioCodec": "AAC-LC",
+      "recommendedForQuickExport": true
+    },
+    {
+      "name": "Filmkorn HDR",
+      "path": "Deliver/Filmkorn HDR.xml",
+      "sha256": "02717baab4fb79374b6385f462f17de17d5983e2cb2f8e9185b6962e4bfb4d9a",
+      "container": "QuickTime",
+      "codec": "H.265 Main 10",
+      "outputColorSpace": "Rec.2020",
+      "outputGamma": "ST2084 1000 nit",
+      "videoQuality": "Automatic",
+      "audioCodec": "AAC-LC",
+      "recommendedForQuickExport": true
+    },
+    {
+      "name": "Filmkorn SDR Master",
+      "path": "Deliver/Filmkorn SDR Master.xml",
+      "sha256": "d7c1532ba9add8ded99a12fe63f66d7fc0fab7279944b3fedeaac795590b6a41",
+      "container": "QuickTime",
+      "codec": "Apple ProRes 422 HQ",
+      "outputColorSpace": "Rec.709",
+      "outputGamma": "Gamma 2.4",
+      "videoQuality": "ProRes 422 HQ",
+      "audioCodec": "Linear PCM 24-bit",
+      "recommendedForQuickExport": true
+    },
+    {
+      "name": "Filmkorn HDR Master",
+      "path": "Deliver/Filmkorn HDR Master.xml",
+      "sha256": "3841e55d7c5988d56a5e60cb46adbf8ac338f310e46d7674405ce5c243fd760a",
+      "container": "QuickTime",
+      "codec": "Apple ProRes 422 HQ",
+      "outputColorSpace": "Rec.2020",
+      "outputGamma": "ST2084 1000 nit",
+      "videoQuality": "ProRes 422 HQ",
+      "audioCodec": "Linear PCM 24-bit",
+      "recommendedForQuickExport": true
+    }
+  ]
+}
