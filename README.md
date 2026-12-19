@@ -33,18 +33,22 @@ Youtube
 
 
 * Run the Installer to get the ofx Plugin installed in Davinci Resolve
-* Setup your Project's Color Management properly ([how?]())
+* Setup your Project's Color Management properly ([how?](https://github.com/fwachsmuth/Filmkorn-Decoder/wiki/Getting-started#setup))
 * Import your scanned negatives (or positives), ideally scanned as raw files
 * Split the imported film roll into scenes and group all its clips
 * Use the the **Filmkorn Decoder** plugin (Effects panel) on a Pre-Clip node. It should run very early in the chain and outputs a base grade for the entire film roll
 * Use regular built-in grading tools (Primary Wheels, Log Wheels, DHR Wheels etc) in regular Clip Color nodes to grade each scene
 * Export as SDR and/or HDR and enjoy amazing results :)
 
-Watch this video for a more detailed workflow description:
+For more detailed information, read the [Getting Started Guide](https://github.com/fwachsmuth/Filmkorn-Decoder/wiki/Getting-started), or watch this 8 min video for a detailed walkthrough:
 
 [![Filmkorn Decoder Tutorial](https://i.ytimg.com/vi/3RveZm0ggNo/maxresdefault.jpg)](https://youtu.be/3RveZm0ggNo)
 
 ▶ [Watch on YouTube](https://youtu.be/3RveZm0ggNo) · 8 min
+
+## Instruction Manual
+
+Check the [Project wiki](https://github.com/fwachsmuth/Filmkorn-Decoder/wiki/) for full information
 
 ## Support
 
