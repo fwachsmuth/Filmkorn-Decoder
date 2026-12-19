@@ -26,9 +26,10 @@ Youtube
 
 ## Quick Start
 
->[!IMPORTANT]
->⚠️ **If you are using the Filmkorn Raw Scanner:**⚠️  
->DNG files written by firmware version 1.0 or older contain a bug and need some quick one-time treatment to get their `ColorMatrix`  tags fixed. Use the **Filmkorn DNG Tool** you can download [here](TKTKTKT) to fix them easily. 
+> [!IMPORTANT]
+> If you scanned with Filmkorn Raw Scanner firmware 1.0.0 or earlier, use the **Filmkorn DNG Tool** to correct the color tags before importing your DNGs. You only need to do this once per scan.
+>
+> [Mac (Apple silicon, ZIP)](https://github.com/fwachsmuth/Filmkorn-Raw-Scanner/releases/download/dng-tool-v0.1.2/Filmkorn-DNG-Tool-macOS.zip) · [Windows x64](https://github.com/fwachsmuth/Filmkorn-Raw-Scanner/releases/download/dng-tool-v0.1.2/Filmkorn-DNG-Tool-Windows-x64.exe) · [Windows ARM64](https://github.com/fwachsmuth/Filmkorn-Raw-Scanner/releases/download/dng-tool-v0.1.2/Filmkorn-DNG-Tool-Windows-ARM64.exe) · [Windows x86](https://github.com/fwachsmuth/Filmkorn-Raw-Scanner/releases/download/dng-tool-v0.1.2/Filmkorn-DNG-Tool-Windows-x86.exe)
 
 
 * Run the Installer to get the ofx Plugin installed in Davinci Resolve
