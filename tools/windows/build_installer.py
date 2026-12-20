@@ -12,7 +12,7 @@ sys.path.insert(0, str(REPO / "tools/resolve_setup"))
 import installer_assets as setup
 import offline_readme
 
-VERSION = "14.0.2"
+VERSION = "14.0.3"
 PRODUCT = "Filmkorn Decoder"
 UPGRADE = "{4E7F4473-AF40-4AA2-93C8-1E7CDEABE62E}"
 CUDA_LICENSE_SHA = "e2c71babfd18a8e69542dd7e9ca018f9caa438094001a58e6bc4d8c999bf0d07"
@@ -75,67 +75,100 @@ def feature(name):
 
 
 def add_ui(db, m):
+    icon = m.Binary(str(REPO / "tools/windows/Decoder.ico"))
+    m.add_data(db, "Icon", [("Decoder.ico", icon)])
+    m.add_data(db, "Binary", [("DecoderIcon", icon)])
+    m.add_data(db, "Property", [("ARPPRODUCTICON", "Decoder.ico")])
     m.add_data(db, "TextStyle", [
         ("Normal", "Segoe UI", 9, None, 0), ("Title", "Segoe UI", 16, None, 1),
         ("Label", "Segoe UI", 9, 0x705D12, 1)])
-    title = "Filmkorn Decoder V14"
+
+    # Resolve language before showing the wizard. Silent installs skip the UI sequence.
+    german = " OR ".join(f"UserLanguageID={code}" for code in (1031, 2055, 3079, 4103, 5127))
+    strings = {}
+
+    def local(en, de):
+        key = (en, de)
+        if key not in strings:
+            name = "Caption" + str(len(strings))
+            strings[key] = name
+            m.add_data(db, "Property", [(name, en)])
+            m.add_data(db, "CustomAction", [("Set" + name, 51, name, de)])
+            m.add_data(db, "InstallUISequence", [("Set" + name, german, 100 + len(strings))])
+        return "[" + strings[key] + "]"
+
     def page(name, heading, body, first="Finish", cancel="Finish", modal=True):
-        dialog = m.Dialog(db, name, 50, 50, 370, 222, 3 if modal else 1,
-                          title, first or "Bar", first, cancel)
-        dialog.text("Brand", 20, 15, 330, 14, 3, "{&Label}FILMKORN    /    DECODER V14     +     WINDOWS x64")
-        dialog.text("Heading", 19, 34, 335, 25, 3, "{&Title}" + heading)
-        dialog.text("Body", 20, 71, 330, 97, 3, body)
-        dialog.line("Divider", 0, 181, 370, 1)
+        dialog = m.Dialog(db, name, 50, 50, 390, 266, 3 if modal else 1,
+                          PRODUCT, first or "Bar", first, cancel)
+        dialog.control("Logo", "Icon", 18, 12, 36, 36, 0x700003, None, "DecoderIcon", None, None)
+        dialog.text("Brand", 64, 13, 308, 14, 3, "{&Label}DaVinci Resolve    /    Windows x64")
+        dialog.text("Heading", 63, 28, 312, 28, 3, "{&Title}" + heading)
+        if body:
+            dialog.text("Body", 20, 72, 350, 123, 3, body)
+        dialog.line("Divider", 0, 225, 390, 1)
         return dialog
 
     def button(dialog, name, x, label, following, result="Return", shield=False):
-        control = dialog.pushbutton(name, x, 191, 70, 20, 3 | (0x800000 if shield else 0),
+        control = dialog.pushbutton(name, x, 235, 78, 20, 3 | (0x800000 if shield else 0),
                                     label, following)
         control.event("EndDialog", result, ordering=10)
         return control
 
-    welcome = page("Welcome", "Choose your Resolve edition",
-        "Back up your project and close Resolve. Setup installs Decoder, Color Setup, eight project presets and four export presets "
-        "for all users. This installer is unsigned.\r\n\r\n"
-        "Free includes SDR and HDR. Studio adds SDR + HDR and needs Python. "
-        "Choose your edition to install.", "Free", "Cancel")
-    for edition, x, following in [("Free", 130, "Studio"), ("Studio", 205, "Cancel")]:
-        install = button(welcome, edition, x, "&" + edition, following, shield=True)
+    cancel = local("Cancel", "Abbrechen")
+    welcome = page("Welcome", PRODUCT, None, "Next", "Cancel")
+    for index, (en, de) in enumerate(zip(setup.INTRO["en"], setup.INTRO["de"], strict=True)):
+        y = 60 + index * 41
+        welcome.text("Label" + str(index), 20, y, 350, 13, 3, "{&Label}•  " + local(en[0], de[0]))
+        welcome.text("Detail" + str(index), 29, y + 13, 340, 26, 3, local(en[1].lstrip(", "), de[1].lstrip(", ")))
+    welcome.pushbutton("Next", 208, 235, 78, 20, 3, local("&Next", "&Weiter"), "Cancel").event("NewDialog", "Edition")
+    button(welcome, "Cancel", 292, cancel, "Next", "Exit")
+    choose = page("Edition", local("Choose your Resolve edition", "Welche Version nutzt du?"), local(
+        "Save your project and close Resolve. Choose Free or Studio to install for all users. "
+        "Free includes SDR and HDR. Studio adds SDR + HDR and needs Python. This installer is unsigned.",
+        "Speichere dein Projekt und schließe Resolve. Wähle Free oder Studio für die Installation für alle Benutzer. "
+        "Free enthält SDR und HDR. Studio bietet zusätzlich SDR + HDR und braucht Python. Diese MSI-Datei ist unsigniert."),
+        "Free", "Cancel")
+    for edition, x, following in [("Free", 124, "Studio"), ("Studio", 208, "Cancel")]:
+        install = button(choose, edition, x, "&" + edition, following, shield=True)
         install.event("AddLocal", edition, ordering=1)
-    button(welcome, "Cancel", 280, "Cancel", "Free", "Exit")
-    change = page("Change", "Repair or remove Decoder",
+    button(choose, "Cancel", 292, cancel, "Free", "Exit")
+    change = page("Change", local("Repair or remove Decoder", "Reparieren oder entfernen"), local(
         "Close DaVinci Resolve first. Repair restores the plug-in, scripts and offline guide. "
-        "Remove uninstalls them for all users.\r\n\r\n"
-        "Your projects, scans and saved corrections stay in place. To roll back, restore your previous plug-in and open your project backup.", "Repair", "Cancel")
-    repair = button(change, "Repair", 130, "&Repair", "Remove", shield=True)
+        "Remove uninstalls them for all users. Your projects, scans and saved corrections stay in place.",
+        "Schließe zuerst DaVinci Resolve. Reparieren stellt das Plug-in, die Skripte und die Anleitung wieder her. "
+        "Entfernen löscht sie für alle Benutzer. Deine Projekte, Scans und Korrekturen bleiben erhalten."), "Repair", "Cancel")
+    repair = button(change, "Repair", 124, local("&Repair", "&Reparieren"), "Remove", shield=True)
     repair.event("ReinstallMode", "amus", ordering=1)
     repair.event("Reinstall", "ALL", ordering=2)
-    remove = button(change, "Remove", 205, "&Remove", "Cancel", shield=True)
+    remove = button(change, "Remove", 208, local("&Remove", "&Entfernen"), "Cancel", shield=True)
     remove.event("Remove", "ALL", ordering=1)
     remove.event("[Removing]", "1", ordering=2)
-    button(change, "Cancel", 280, "Cancel", "Repair", "Exit")
-    progress = page("Progress", "Updating Filmkorn Decoder",
-                    "Windows is applying your changes.", None, None, False)
-    bar = progress.control("Bar", "ProgressBar", 20, 110, 330, 12, 65537, None, None, None, None)
+    button(change, "Cancel", 292, cancel, "Repair", "Exit")
+    progress = page("Progress", local("Updating Filmkorn Decoder", "Filmkorn Decoder"),
+                    local("Windows is applying your changes.", "Windows übernimmt die Änderungen."), None, None, False)
+    bar = progress.control("Bar", "ProgressBar", 20, 110, 350, 12, 65537, None, None, None, None)
     bar.mapping("SetProgress", "Progress")
     for name, heading, body in [
-        ("Complete", "Decoder is ready",
-         "Open an empty project. Choose Workspace > Scripts > Install Filmkorn Presets. "
-         "Check Project Settings, Deliver and Quick Export.\r\n\r\n"
-         "For the offline guide, open Read Me.html in this folder.\r\n[GuideFolder]"),
-        ("Stopped", "Setup was cancelled", "Run setup again when you are ready."),
-        ("Failed", "Setup could not finish",
-         "Follow the instructions in the previous message, then run setup again. "
-         "Keep your original project and plug-in until setup succeeds.")]:
+        ("Complete", offline_readme.GUIDE, "[GuideFolder]" + offline_readme.GUIDE),
+        ("Stopped", local("Setup was cancelled", "Installation abgebrochen"),
+         local("Run setup again when you are ready.", "Du kannst die Installation später erneut starten.")),
+        ("Failed", local("Setup could not finish", "Installation fehlgeschlagen"),
+         local("Follow the instructions in the previous message, then run setup again.",
+               "Folge den Hinweisen in der letzten Meldung und starte die Installation erneut."))]:
         dialog = page(name, heading, body)
         if name == "Complete":
             removed = 'Removing OR REMOVE="ALL"'
             for key, y, height, text in [
-                    ("Heading", 34, 25, "{&Title}Decoder was removed"),
-                    ("Body", 71, 97, "Your projects and saved corrections remain in place.")]:
+                    ("Heading", 28, 28, "{&Title}" + local("Decoder was removed", "Decoder wurde entfernt")),
+                    ("Body", 72, 123, local("Your projects and saved corrections remain in place.",
+                                             "Deine Projekte und Korrekturen bleiben erhalten."))]:
                 m.Control(dialog, key).condition("Hide", removed)
-                dialog.text(key + "Removed", 20, y, 330, height, 2, text).condition("Show", removed)
-        button(dialog, "Finish", 280, "&Finish", "Finish")
+                dialog.text(key + "Removed", 63, y, 312, height, 2, text).condition("Show", removed)
+            guide = dialog.pushbutton("Open", 20, 111, 130, 21, 3,
+                                      local("&Open Read Me.html", "Read Me.html &öffnen"), "Finish")
+            guide.condition("Hide", removed)
+            guide.event("DoAction", "OpenGuide", "NOT (" + removed + ")")
+        button(dialog, "Finish", 292, local("&Finish", "&Fertig"), "Open" if name == "Complete" else "Finish")
 
 
 def configure(db, m, scripts):
@@ -177,6 +210,7 @@ def configure(db, m, scripts):
     # Windows Installer can reorder ADDLOCAL between the wizard and the installer service.
     # Check the resolved feature states after CostFinalize for both interactive and silent setup.
     m.add_data(db, "CustomAction", [
+        ("OpenGuide", 34 | 64 | 128, "GuideFolder", '"[WindowsFolder]explorer.exe" "[GuideFolder]Read Me.html"'),
         ("CheckEdition", 19, None,
          "Choose Free or Studio. For silent setup use ADDLOCAL=Decoder,Free or ADDLOCAL=Decoder,Studio.")])
     checks = [("FindRelatedProducts", None, 200), ("AppSearch", None, 400),

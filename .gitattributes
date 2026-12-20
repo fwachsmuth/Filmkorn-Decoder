@@ -7,3 +7,4 @@ tools/resolve_setup/*.lua text eol=lf
 LICENSE.md text eol=lf
 LICENSE.permissions.md text eol=lf
 NOTICE text eol=lf
+tools/windows/Decoder.ico binary

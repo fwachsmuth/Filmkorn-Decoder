@@ -42,3 +42,18 @@ check("21.2.1", false);
 check("22.0", false);
 check(null, false, /could not determine/);
 check("unknown", false, /could not determine/);
+
+const path = require("node:path");
+const resources = path.join(path.dirname(process.argv[2]), "Resources");
+assert.match(xml, /<background [^>]*file="Decoder.png"/);
+assert.ok(fs.statSync(path.join(resources, "Decoder.png")).size);
+for (const language of ["en", "de"]) {
+    const read = name => fs.readFileSync(path.join(resources, language + ".lproj", name), "utf8");
+    const welcome = read("Welcome.html");
+    assert.doesNotMatch(welcome, /Studio/);
+    assert.equal(welcome.match(/<li><b>/g).length, 4);
+    assert.match(welcome, language === "en" ? /Automatic Color Management/ : /Automatisches Farbmanagement/);
+    const finish = read("Finish.html");
+    assert.ok(finish.includes("/Library/Application%20Support/Filmkorn/Tools/Read%20Me.html#" + language));
+    assert.doesNotMatch(finish, /Workspace|Presets|Quick Export/);
+}

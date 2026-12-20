@@ -70,3 +70,19 @@ def exports():
             raise ValueError(f"Check the original {path.name}.")
         files[path.name] = data
     return files
+
+
+INTRO = {
+    "en": (
+        ("Filmkorn Decoder", ", the ofx Plugin to convert negatives to perfect positives, including flat field correction"),
+        ("Project Presets", " for 18 and 24 fps, 2K and 4K, SDR and HDR"),
+        ("Automatic Color Management", " Setup for your custom Projects"),
+        ("Export Presets", " optimized for SDR and HDR archiving and sharing"),
+    ),
+    "de": (
+        ("Filmkorn Decoder", ", das OFX-Plug-in für perfekte Positive aus deinen Negativen, inklusive Flatfield-Korrektur"),
+        ("Projektvorgaben", " für 18 und 24 Bilder pro Sekunde, 2K und 4K, SDR und HDR"),
+        ("Automatisches Farbmanagement", " für deine eigenen Projekte"),
+        ("Exportvorgaben", " zum Archivieren und Teilen deiner Filme in SDR und HDR"),
+    ),
+}

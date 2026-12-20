@@ -3,16 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://i.ytimg.com/vi/; frame-src https://www.youtube-nocookie.com/embed/; script-src 'sha256-{{script_hash}}'; style-src 'unsafe-inline'; base-uri 'none'">
 <title>Filmkorn Decoder</title>
 <style>
-:root { color-scheme: light dark; --paper: #fffefa; --ink: #23252a; --accent: #095979; --line: #dedfdc; --panel: #f1f3f2 }
-@media (prefers-color-scheme: dark) {
-  :root { --paper: #181a1d; --ink: #eeefec; --accent: #84d3e6; --line: #414449; --panel: #23272c }
-}
+:root { color-scheme: light; --paper: #f5f5f5; --ink: #23252a; --accent: #095979; --line: #d7dadc; --panel: #e9ebed }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 system-ui, sans-serif }
 main { max-width: 46rem; margin: auto; padding: clamp(1.25rem, 6vw, 4.5rem); overflow-wrap: anywhere }
 img { width: 4.5rem; height: auto }
+nav { float: right; margin-top: 1rem }
+article { scroll-margin-top: 12rem }
+#de, #de:target ~ #en, #de:has(:target) ~ #en { display: none }
+#de:target, #de:has(:target) { display: block }
+aside { background: white; border-left: .25rem solid #c9212b; padding: 1rem 1.25rem }
+aside > strong { color: #b11925 }
+aside p { margin: .4em 0 0 }
+iframe, .tutorial { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: .5rem }
+.tutorial { position: relative; background: #23252a center / cover; color: white; text-decoration: none }
+.tutorial::before { content: "▶"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #d20b19; padding: 0 1.15rem; font: 1.5rem/3rem system-ui; border-radius: .8rem }
+.tutorial span { position: absolute; inset: auto 0 0; padding: 1em; background: linear-gradient(transparent, #000c); border-radius: inherit; font-weight: 600 }
+.donate { display: inline-block; padding: .55rem 1.25rem; background: #0069b5; border-radius: 2rem; color: white; font-weight: 650; text-decoration: none }
+.donate:hover, .donate:focus-visible { background: #003087 }
 h1,h2,h3 { line-height: 1.18; letter-spacing: -.025em; text-wrap: balance; break-after: avoid }
 h1 { margin: .4em 0; font-size: clamp(2rem, 5vw, 2.8rem) }
 h2 { margin: 1.6em 0 .6em; border-top: 1px solid var(--line); padding-top: 1em }
@@ -25,13 +35,22 @@ pre { background: var(--panel); padding: 1em; border-radius: .5em; overflow-x: a
 pre code { padding: 0 }
 table { border-collapse: collapse; display: block; overflow-x: auto }
 td,th { text-align: left; border: 1px solid var(--line); padding: .4em }
-@media print { body { background: white; color: black; font-size: 11pt } main { padding: 0 } pre { white-space: pre-wrap } }
+@media print { body { background: white; color: black; font-size: 11pt } main { padding: 0 } pre { white-space: pre-wrap } iframe, nav { display: none } }
 </style>
 </head>
 <body>
 <main>
+<nav><a href="#en" lang="en">English</a> · <a href="#de" lang="de">Deutsch</a></nav>
 <img alt="" width="72" height="72" src="data:image/png;base64,{{icon}}">
-{{body}}
+<article id="de" lang="de">{{de}}</article>
+<article id="en" lang="en">{{en}}</article>
 </main>
+<script>
+if (/^https?:$/.test(location.protocol)) {
+  for (const preview of document.querySelectorAll(".tutorial")) {
+    preview.replaceWith(preview.nextElementSibling.content);
+  }
+}
+</script>
 </body>
 </html>

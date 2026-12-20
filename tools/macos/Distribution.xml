@@ -41,6 +41,7 @@
     <volume-check>
         <allowed-os-versions><os-version min="14.0"/></allowed-os-versions>
     </volume-check>
+    <background file="Decoder.png" mime-type="image/png" scaling="none" alignment="bottomleft"/>
     <welcome file="Welcome.html"/>
     <conclusion file="Finish.html"/>
     <choices-outline><line choice="tools"/></choices-outline>

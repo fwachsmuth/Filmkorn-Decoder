@@ -9,13 +9,12 @@ Say hello to **Filmkorn Decoder**, a free ofx plugin that turns color negative s
 
 Features:
 * Optimized for raw files (linear input), with 10, 12, 14 or more bits per channel
-* Fully color managed without the need for any CST nodes
-. Resolve’s Grading Tools just respond like they respond to good video footage, including Log Wheels.
+* Fully color managed without the need for any CST nodes. Resolve’s Grading Tools just respond like they respond to good video footage, including Log Wheels.
 * Built-in flat field correction for loss-less elimination of scanning vignettes and uneven light sources
 * Supports up to 24 MP Raw Files / CinemaDNG with up to 8192 px (Resolve Studio only)
 * **SDR and HDR output from one project/grade** (Resolve Studio only). This is what makes me most happy — color neg has an incredible latitude and if you have e.g. a Mac or iPad with an XDR display, the results look incredibly dynamic, really resembling a proper projection!
 * Really fast thanks to careful GPU acceleration (Metal, CUDA, OpenCL). No stutter from this plugin!
-* [Download Filmkorn Decoder 1.0](https://github.com/fwachsmuth/Filmkorn-Decoder/releases/tag/v1.0.0) for Apple silicon or Windows x64. The Mac package includes Studio presets. On Windows, choose Free or Studio. Windows may show an unknown publisher because the MSI is unsigned.
+* [Download Filmkorn Decoder 1.0.1](https://github.com/fwachsmuth/Filmkorn-Decoder/releases/tag/v1.0.1) for Apple silicon or Windows x64. The Mac package includes Studio presets. On Windows, choose Free or Studio. Windows may show an unknown publisher because the MSI is unsigned.
 
 ## Quick Start
 
@@ -25,12 +24,13 @@ Features:
 > [Mac (Apple silicon, ZIP)](https://github.com/fwachsmuth/Filmkorn-Raw-Scanner/releases/download/dng-tool-v0.1.2/Filmkorn-DNG-Tool-macOS.zip) · [Windows x64](https://github.com/fwachsmuth/Filmkorn-Raw-Scanner/releases/download/dng-tool-v0.1.2/Filmkorn-DNG-Tool-Windows-x64.exe) · [Windows ARM64](https://github.com/fwachsmuth/Filmkorn-Raw-Scanner/releases/download/dng-tool-v0.1.2/Filmkorn-DNG-Tool-Windows-ARM64.exe) · [Windows x86](https://github.com/fwachsmuth/Filmkorn-Raw-Scanner/releases/download/dng-tool-v0.1.2/Filmkorn-DNG-Tool-Windows-x86.exe)
 
 
-* Run the Installer to get the ofx Plugin installed in Davinci Resolve
-* Setup your Project's Color Management properly ([how?](https://github.com/fwachsmuth/Filmkorn-Decoder/wiki/Getting-started#setup))
+* Quit DaVinci Resolve and run the installer.
+* To add the presets, open an empty project and choose **Workspace → Scripts → Install Filmkorn Presets**.
+* Set up [color management for your project](https://github.com/fwachsmuth/Filmkorn-Decoder/wiki/Getting-started#setup).
 * Import your scanned negatives (or positives), ideally scanned as raw files
 * Split the imported film roll into scenes and group all its clips
-* Use the the **Filmkorn Decoder** plugin (Effects panel) on a Pre-Clip node. It should run very early in the chain and outputs a base grade for the entire film roll
-* Use regular built-in grading tools (Primary Wheels, Log Wheels, DHR Wheels etc) in regular Clip Color nodes to grade each scene
+* Use the **Filmkorn Decoder** plugin (Effects panel) on a Pre-Clip node. It should run very early in the chain and outputs a base grade for the entire film roll
+* Use regular built-in grading tools (Primary Wheels, Log Wheels, HDR Wheels etc) in regular Clip Color nodes to grade each scene
 * Export as SDR and/or HDR and enjoy amazing results :)
 
 For more detailed information, read the [Getting Started Guide](https://github.com/fwachsmuth/Filmkorn-Decoder/wiki/Getting-started), or watch this 8 min video for a detailed walkthrough:

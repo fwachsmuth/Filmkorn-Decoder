@@ -22,7 +22,7 @@ ICON = "Contents/Resources/org.filmkorn.decoder.png"
 DATA = Path("Library/Application Support/Filmkorn/Tools")
 UTILITY = Path("Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility") / (setup.PRESET_COMMAND + ".py")
 PACKAGE = "Filmkorn Decoder Installer.pkg"
-VERSION = "1.0.7"
+VERSION = "1.0.8"
 LOCATIONS = {"decoder": OFX.parent, "presets": DATA.parent, "utility": UTILITY.parent}
 
 
@@ -80,6 +80,38 @@ def bundle(root, relative, identifier, binary, identity):
     run("codesign", "--verify", "--strict", path)
 
 
+def installer_resources(resources):
+    icon = REPO / "img/decoder-icon-sm.png"
+    resources.mkdir()
+    run("sips", "-Z", "92", "-s", "dpiHeight", "72", "-s", "dpiWidth", "72",
+        icon, "--out", resources / "Decoder.png")
+    guide = Path("/") / DATA / offline_readme.GUIDE
+    for lang, items in setup.INTRO.items():
+        folder = resources / (lang + ".lproj")
+        folder.mkdir()
+        de = lang == "de"
+        for name in ("Welcome.html", "Finish.html"):
+            template = (HERE / "resources" / name).read_text(encoding="utf-8")
+            page = template.format(
+                lang=lang, path=guide, url=guide.as_uri() + "#" + lang,
+                platform=("Für DaVinci Resolve auf Macs mit Apple-Chip ab macOS 14." if de else
+                          "For DaVinci Resolve on Apple silicon, macOS 14 or later."),
+                bullets="\n".join(f"<li><b>{label}</b>{text}</li>" for label, text in items),
+                open_guide="Read Me.html öffnen" if de else "Open Read Me.html")
+            (folder / name).write_text(page, encoding="utf-8")
+
+
+def finder_icon(package):
+    # Finder stores the icon separately from the signed package bytes.
+    run("swift", "-e", """
+        import AppKit
+        let image = NSImage(contentsOfFile: CommandLine.arguments[1])!
+        if !NSWorkspace.shared.setIcon(image, forFile: CommandLine.arguments[2], options: []) {
+            exit(1)
+        }
+    """, REPO / "img/decoder-icon-sm.png", package)
+
+
 def build(args):
     signed = bool(args.application)
     WORK.mkdir(exist_ok=True, parents=True)
@@ -122,11 +154,10 @@ def build(args):
     sign = ["--sign", args.installer, "--timestamp"] if signed else []
     output = work / PACKAGE
     resources = work / "resources"
-    resources.mkdir()
-    for name in ("Welcome.html", "Finish.html"):
-        shutil.copyfile(HERE / "resources" / name, resources / name)
+    installer_resources(resources)
     run("productbuild", "--distribution", HERE / "Distribution.xml", "--resources", resources,
         "--package-path", work, *sign, output)
+    finder_icon(output)
     verify(work, signed)
 
 
@@ -148,6 +179,7 @@ def verify(work, signed):
         return {str(p.relative_to(directory)): (digest(p), p.stat().st_mode & 0o777)
                 for p in directory.rglob("*") if p.is_file() and p.name != ".DS_Store"}
 
+    require(files(work / "resources") == files(expanded / "Resources"), "Check the localized installer screens.")
     reconstructed = check / "verified"
     for key, location in LOCATIONS.items():
         component = expanded / (key + ".pkg")

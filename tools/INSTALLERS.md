@@ -1,6 +1,8 @@
 # Building the Filmkorn Decoder installers
 
-Run the commands from the repository root in a fresh build directory. Use an isolated Python environment with the [build dependencies](resolve_setup/requirements.txt). The installers read the [README](../README.md) at build time. They turn linked images into text links, so the guide opens offline. Videos, the wiki and other websites still need a connection.
+Run the commands from the repository root in a fresh build directory. Use an isolated Python environment with the [build dependencies](resolve_setup/requirements.txt). Both packages include the same **Read Me.html**, built from the [English README](../README.md) and [German translation](resolve_setup/README.de.md). Keep both in sync. The text, logo and donation button work offline. The tutorial preview links to YouTube when opened from disk. Over HTTP or HTTPS, the guide embeds the player. Videos, donations and the wiki need a connection.
+
+The Mac package uses the Decoder logo in Installer and as a Finder icon. A download or a copy that drops Finder metadata can lose the file icon. The Windows wizard and Installed apps use the same artwork. Explorer controls the icon for MSI files. For scan drives, copy the verified guide alongside the two release packages in the scanner checkout. The scanner puts it in **Filmkorn Tools** above the macOS and Windows folders.
 
 Both builders generate Color Setup from the templates and the Studio preset in this checkout. Keep the original presets and notices intact. Verify the plug-in first. The commands below create local packages without installing them.
 

@@ -8,7 +8,7 @@ import tempfile
 
 from ds_store import DSStore
 
-from build_installer import DATA, PACKAGE, WORK, digest, offline_readme, require, run
+from build_installer import DATA, PACKAGE, WORK, digest, finder_icon, offline_readme, require, run
 
 
 def layout(folder):
@@ -47,6 +47,7 @@ def build(package, identity):
     for source in (guide, package):
         shutil.copyfile(source, folder / source.name)
         require(digest(source) == digest(folder / source.name), source.name)
+    finder_icon(folder / PACKAGE)
     layout(folder)
     image = work / "Filmkorn Decoder.dmg"
     run("hdiutil", "create", "-volname", "Filmkorn Decoder", "-fs", "HFS+", "-format", "UDZO",
