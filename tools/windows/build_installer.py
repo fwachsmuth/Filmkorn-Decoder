@@ -12,7 +12,7 @@ sys.path.insert(0, str(REPO / "tools/resolve_setup"))
 import installer_assets as setup
 import offline_readme
 
-VERSION = "14.0.1"
+VERSION = "14.0.2"
 PRODUCT = "Filmkorn Decoder"
 UPGRADE = "{4E7F4473-AF40-4AA2-93C8-1E7CDEABE62E}"
 CUDA_LICENSE_SHA = "e2c71babfd18a8e69542dd7e9ca018f9caa438094001a58e6bc4d8c999bf0d07"

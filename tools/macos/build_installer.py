@@ -22,7 +22,7 @@ ICON = "Contents/Resources/org.filmkorn.decoder.png"
 DATA = Path("Library/Application Support/Filmkorn/Tools")
 UTILITY = Path("Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility") / (setup.PRESET_COMMAND + ".py")
 PACKAGE = "Filmkorn Decoder Installer.pkg"
-VERSION = "1.0.6"
+VERSION = "1.0.7"
 LOCATIONS = {"decoder": OFX.parent, "presets": DATA.parent, "utility": UTILITY.parent}
 
 

@@ -15,14 +15,7 @@ Features:
 * Supports up to 24 MP Raw Files / CinemaDNG with up to 8192 px (Resolve Studio only)
 * **SDR and HDR output from one project/grade** (Resolve Studio only). This is what makes me most happy — color neg has an incredible latitude and if you have e.g. a Mac or iPad with an XDR display, the results look incredibly dynamic, really resembling a proper projection!
 * Really fast thanks to careful GPU acceleration (Metal, CUDA, OpenCL). No stutter from this plugin!
-* Available for Mac and Windows, with Installers. No code signing warnings or hacking or permissions.
-
-
-## Demo Video
-
-Youtube
-
-
+* [Download Filmkorn Decoder 1.0](https://github.com/fwachsmuth/Filmkorn-Decoder/releases/tag/v1.0.0) for Apple silicon or Windows x64. The Mac package includes Studio presets. On Windows, choose Free or Studio. Windows may show an unknown publisher because the MSI is unsigned.
 
 ## Quick Start
 
