@@ -50,6 +50,7 @@ Filmkorn Decoder is free and open source. If it helps you bring your films to a 
 That also motivates me to keep the plugin maintained. :)
 
 [![Donate via PayPal](https://img.shields.io/badge/Donate-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.me/fwachsmuth)
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/R0X82CURH6)
 
 ## Compilation
 
